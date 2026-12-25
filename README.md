@@ -67,7 +67,10 @@ npm run preview
 
 Offline mode does not work with the development server. Open the built app
 once while online (or on localhost) before going offline. Hosting requires HTTPS
-for service workers.
+for service workers. Use **Install for offline use** for the browser's install
+prompt or instructions. On iPhone and iPad, use Safari's Share menu and
+**Add to Home Screen**; on Android, use the browser's install or add-to-home
+screen menu. Browser support and menu names vary.
 
 ## Versioning and releases
 

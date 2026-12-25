@@ -108,6 +108,8 @@ ul li span { flex:1; min-width:0; }
 @keyframes fall { to { transform:translateY(calc(100vh + 28px)) rotate(720deg); } }
 @media (max-width:940px) { main { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:640px) {
+  header .header-action { width:44px; height:44px; padding:0; gap:0; }
+  header .header-action-label { display:none; }
   .stage-header nav.mode-buttons { display:none; }
   .mode-select { display:flex; flex:1; min-width:0; justify-content:center; }
 }

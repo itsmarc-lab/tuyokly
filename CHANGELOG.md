@@ -3,6 +3,18 @@
 Notable changes are recorded by release. GitHub Releases provide publication
 dates and release notes.
 
+## Unreleased
+
+### Fixed
+
+- Show installation guidance on mobile browsers that do not provide a native
+  install prompt.
+- Provide mobile install icons and cache fonts for offline use.
+
+### Changed
+
+- Show compact install and sound controls on mobile.
+
 ## [1.0.0] - Initial release
 
 ### Added

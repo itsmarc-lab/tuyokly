@@ -67,6 +67,8 @@ export default function App() {
   // the list shown while spinning and in the result, frozen at spin time
   const [frozen, setFrozen] = useState(null);
   const [installEvent, setInstallEvent] = useState(null);
+  const [installHelpOpen, setInstallHelpOpen] = useState(false);
+  const [installed, setInstalled] = useState(false);
   const active = frozen ?? entries.filter(e => e.active);
   const visibleWinners = newestFirst ? history : [...history].reverse();
   const winnerResults = visibleWinners.map(result => prizes.length === 0
@@ -86,9 +88,28 @@ export default function App() {
 
   useEffect(() => {
     const save = e => { e.preventDefault(); setInstallEvent(e); };
+    const markInstalled = () => { setInstalled(true); setInstallEvent(null); };
+    setInstalled(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true);
     window.addEventListener('beforeinstallprompt', save);
-    return () => window.removeEventListener('beforeinstallprompt', save);
+    window.addEventListener('appinstalled', markInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', save);
+      window.removeEventListener('appinstalled', markInstalled);
+    };
   }, []);
+
+  async function installApp() {
+    if (!installEvent) {
+      setInstallHelpOpen(true);
+      return;
+    }
+    setInstallEvent(null);
+    try {
+      await installEvent.prompt();
+    } catch {
+      setInstallHelpOpen(true);
+    }
+  }
 
   useEffect(() => {
     if (!spin) return;
@@ -199,15 +220,29 @@ export default function App() {
           <span className="brand-name">Tuyokly</span>
         </h1>
         <div className="row">
-          {installEvent && <Button className="gap-2" onClick={() => { installEvent.prompt(); setInstallEvent(null); }}>
-            <Download aria-hidden="true" size={16} />Install for offline use
+          {!installed && <Button className="gap-2 header-action" aria-label="Install for offline use" onClick={installApp}>
+            <Download aria-hidden="true" size={16} /><span className="header-action-label">Install for offline use</span>
           </Button>}
-          <Button className="gap-2" onClick={() => setMuted(!muted)} aria-pressed={muted}>
+          <Button className="gap-2 header-action" aria-label={muted ? 'Sound off' : 'Sound on'} onClick={() => setMuted(!muted)} aria-pressed={muted}>
             {muted ? <VolumeX aria-hidden="true" size={16} /> : <Volume2 aria-hidden="true" size={16} />}
-            {muted ? 'Sound off' : 'Sound on'}
+            <span className="header-action-label">{muted ? 'Sound off' : 'Sound on'}</span>
           </Button>
         </div>
       </header>
+
+      <Dialog open={installHelpOpen} onOpenChange={setInstallHelpOpen}>
+        <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
+          <DialogTitle className="pr-10">Install for offline use</DialogTitle>
+          <DialogDescription>
+            Use your browser's menu to install Tuyokly or add it to your home screen.
+          </DialogDescription>
+          <div className="info-copy">
+            <p>On iPhone or iPad, open this page in Safari, tap Share, then Add to Home Screen.</p>
+            <p>On Android, open your browser's menu and choose Install app or Add to Home screen. The wording varies by browser.</p>
+            <p>Open Tuyokly while online first so its files can be saved for offline use. Installation and offline availability depend on your browser.</p>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <section className="stage">
         <div className="stage-header">

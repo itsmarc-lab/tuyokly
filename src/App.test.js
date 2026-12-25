@@ -38,6 +38,12 @@ test('shows example entries and prizes on first use', () => {
   assert.match(markup, />3 of 3 left</);
 });
 
+test('offers installation instructions even when no native install prompt is available', () => {
+  const markup = renderWithStorage({});
+  assert.match(markup, /<button[^>]*aria-label="Install for offline use"/);
+  assert.match(markup, /<button[^>]*aria-label="Sound on"/);
+});
+
 test('preserves saved and cleared lists rather than restoring examples', () => {
   const markup = renderWithStorage({
     entries: [],
