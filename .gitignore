@@ -1,0 +1,3 @@
+# Exclude installed dependencies and generated production assets.
+node_modules
+dist

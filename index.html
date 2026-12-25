@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E0B36">
+  <link rel="icon" href="/icon.svg">
+  <title>Tuyokly</title>
+  <style>
+    body { margin: 0; background: #1e0b36; color: #f7f0ff; font-family: system-ui, sans-serif; }
+    .loading-layout { max-width: 1248px; margin: auto; padding: 16px; }
+    .loading-header { height: 44px; margin-bottom: 20px; }
+    .loading-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 20px; }
+    .loading-panel { padding: 24px; border: 1px solid #62447f; border-radius: 10px; background: #2a1645; }
+    .loading-stage { display: grid; justify-items: center; gap: 20px; }
+    .loading-side { display: grid; align-content: start; gap: 16px; }
+    .loading-line, .loading-wheel, .loading-button { background: #49305f; animation: loading-pulse 1.4s ease-in-out infinite alternate; }
+    .loading-line { height: 16px; border-radius: 4px; }
+    .loading-header .loading-line { width: 140px; height: 32px; }
+    .loading-title { width: 40%; margin-bottom: 20px; }
+    .loading-row { height: 72px; margin-top: 12px; }
+    .loading-wheel { width: min(100%, 460px); aspect-ratio: 1; border-radius: 50%; }
+    .loading-button { width: 160px; height: 52px; border-radius: 6px; }
+    @keyframes loading-pulse { to { opacity: .5; } }
+    @media (max-width: 940px) { .loading-columns { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .loading-line, .loading-wheel, .loading-button { animation: none; } }
+  </style>
+</head>
+<body>
+  <!-- The placeholder is visible until React replaces the root content. -->
+  <div id="root">
+    <div role="status" aria-label="Loading Tuyokly">
+      <div class="loading-layout" aria-hidden="true">
+        <div class="loading-header"><div class="loading-line"></div></div>
+        <div class="loading-columns">
+          <div class="loading-panel loading-stage">
+            <div class="loading-line loading-title"></div>
+            <div class="loading-wheel"></div>
+            <div class="loading-button"></div>
+          </div>
+          <div class="loading-side">
+            <div class="loading-panel">
+              <div class="loading-line loading-title"></div>
+              <div class="loading-line loading-row"></div>
+              <div class="loading-line loading-row"></div>
+            </div>
+            <div class="loading-panel">
+              <div class="loading-line loading-title"></div>
+              <div class="loading-line loading-row"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <noscript><style>.loading-layout { display: none; }</style><p>Tuyokly needs JavaScript to run.</p></noscript>
+  </div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
