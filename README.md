@@ -1,6 +1,6 @@
 # Tuyokly
 
-![App version](https://img.shields.io/static/v1?label=Tuyokly&message=1.0.0&color=8b5cf6)
+![App version](https://img.shields.io/static/v1?label=Tuyokly&message=1.0.1&color=8b5cf6)
 ![Base UI](https://img.shields.io/static/v1?label=%40base-ui%2Freact&message=%5E1.10.0&color=8b5cf6)
 ![dnd-kit core](https://img.shields.io/static/v1?label=%40dnd-kit%2Fcore&message=%5E6.3.1&color=8b5cf6)
 ![dnd-kit sortable](https://img.shields.io/static/v1?label=%40dnd-kit%2Fsortable&message=%5E10.0.0&color=8b5cf6)
@@ -22,6 +22,8 @@
 A browser-based random draw app for parties, free prize events, classrooms and
 other non-gambling activities. Package badges show the version ranges declared
 in `package.json`; installed versions are recorded in `package-lock.json`.
+
+**Live app:** [tuyokly.pages.dev](https://tuyokly.pages.dev/)
 
 ## Features
 
@@ -70,7 +72,8 @@ once while online (or on localhost) before going offline. Hosting requires HTTPS
 for service workers. Use **Install for offline use** for the browser's install
 prompt or instructions. On iPhone and iPad, use Safari's Share menu and
 **Add to Home Screen**; on Android, use the browser's install or add-to-home
-screen menu. Browser support and menu names vary.
+screen menu. On mobile, the install and sound controls appear as icons in the
+header. Browser support and menu names vary.
 
 ## Versioning and releases
 
@@ -78,7 +81,8 @@ Tuyokly follows Semantic Versioning (`MAJOR.MINOR.PATCH`), with the app
 version in `package.json` as the source of truth. The initial release is
 `1.0.0`. Increment MAJOR for incompatible changes, MINOR for backward-compatible
 features, and PATCH for backward-compatible fixes. Keep `package-lock.json` and
-`CHANGELOG.md` in sync with each version.
+`CHANGELOG.md` in sync with each version. Changes on `main` may be newer than
+the live app and may include preparations for the next release.
 
 To publish a production release, create a GitHub Release from a matching
 `vMAJOR.MINOR.PATCH` tag (for example, `v1.0.0`) and publish it as a stable
@@ -96,10 +100,10 @@ Configure these GitHub repository settings before publishing:
   branch.
 
 The workflow builds the release tag and deploys it to the production branch.
-In Cloudflare Pages, open **Settings** > **Build** > **Branch control**, turn
-off **Enable automatic production branch deployments**, and set the Preview
-branch to **None** to prevent push and preview deployments. The GitHub workflow
-then deploys only published stable releases.
+Tuyokly uses a Direct Upload Pages project, so Cloudflare does not deploy Git
+pushes automatically. For a Git-integrated Pages project instead, disable
+automatic production and preview deployments under **Settings** > **Build** >
+**Branch control**.
 
 ## Usage
 

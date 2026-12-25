@@ -3,17 +3,18 @@
 Notable changes are recorded by release. GitHub Releases provide publication
 dates and release notes.
 
-## Unreleased
+## [1.0.1]
 
 ### Fixed
 
-- Show installation guidance on mobile browsers that do not provide a native
-  install prompt.
-- Provide mobile install icons and cache fonts for offline use.
+- Keep the install control available and show browser-specific guidance when a
+  native install prompt is unavailable.
+- Provide mobile home-screen icons and cache fonts for offline use.
 
 ### Changed
 
-- Show compact install and sound controls on mobile.
+- Show install and sound controls as icons on mobile while retaining their
+  labels on larger screens.
 
 ## [1.0.0] - Initial release
 
